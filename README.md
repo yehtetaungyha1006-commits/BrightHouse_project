@@ -2,9 +2,6 @@
 
 เว็บแอปพลิเคชันสำหรับโรงแรม/ที่พัก **The Bright House Koh Phi Phi** ตั้งอยู่ที่ **เกาะพีพีดอน (Phi Phi Island) จังหวัดกระบี่**
 พัฒนาด้วย PHP (PDO) + MySQL
-โครงสร้างโค้ดและวิธีเขียนอ้างอิงจากไฟล์ตัวอย่างที่อาจารย์สอนในโฟลเดอร์ `C:\xampp\htdocs\test_php`
-เช่น `config.php`, `session1-3.php`, `forminsert.php → insertdata.php`,
-`editdata.php → editcomplete.php → deletedata.php` และ `showdata.php / searchdata.php / detail.php`
 
 ## 📌 ข้อมูลธุรกิจ (อ้างอิงจาก Facebook Page)
 
@@ -122,23 +119,6 @@ brightHostel_project/
 └── README.md
 ```
 
----
-
-## 🧩 ความสอดคล้องกับโค้ดที่อาจารย์สอน
-
-| แนวทางที่อาจารย์สอน | ใช้ในโปรเจกต์นี้ |
-|---|---|
-| `config.php` (PDO + `try/catch`, `ERRMODE_EXCEPTION`) | `config.php` |
-| `session1-3.php` (`session_start`, `$_SESSION`) | `config.php`, `login_process.php`, `logout.php` |
-| `forminsert.php → insertdata.php` (ฟอร์มแยกไฟล์ประมวลผล, ตรวจข้อมูลซ้ำก่อน INSERT) | `register.php → register_process.php`, `member_form_add.php → member_insert.php`, `hotel_form_add.php → hotel_insert.php`, `booking_form_add.php → booking_insert.php` |
-| `editdata.php → editcomplete.php` (SELECT มาเติมฟอร์ม แล้ว UPDATE) | `member_form_edit.php → member_update.php`, `hotel_form_edit.php → hotel_update.php`, `booking_form_edit.php → booking_update.php` |
-| `deletedata.php` (DELETE ตาม id แล้วแจ้งผล) | `member_delete.php`, `hotel_delete.php`, `booking_delete.php` |
-| `showdata.php`, `searchdata.php`, `detail.php` (ตาราง, ค้นหา LIKE, JOIN) | `members.php`, `hotels.php`, `bookings.php`, `hotel_detail.php`, `member_detail.php`, `booking_detail.php` |
-| `03_read_one.php`, `04_create.php`, `05_edit.php` (prepared statement / bindValue) | ทุกไฟล์ที่ติดต่อฐานข้อมูลใช้ `prepare()` + `execute()` |
-
----
-
-## 🔐 หมายเหตุด้านความปลอดภัย
 
 - ใช้ `password_hash()` / `password_verify()` สำหรับรหัสผ่านสมาชิก
 - ใช้ prepared statement กับทุกคำสั่ง SQL (กัน SQL Injection)
