@@ -47,6 +47,7 @@
 > อ่านขั้นตอนละเอียดทั้งหมดใน **[DEPLOYMENT.md](DEPLOYMENT.md)** (GitHub → TiDB Cloud → Vercel → Troubleshooting)
 
 **Repo GitHub:** https://github.com/yehtetaungyha1006-commits/BrightHouse_project
+**Vercel Dashboard:** https://vercel.com/yehtetaungyha1006-commits-projects
 
 **Environment Variables ที่ต้องตั้งบน Vercel:**
 `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, `DB_PASS`, `DB_SSL=1`, `SESSION_DRIVER=database`

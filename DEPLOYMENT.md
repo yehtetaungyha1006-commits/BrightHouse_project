@@ -143,7 +143,7 @@ Vercel Function / Container รันบนคลาวด์ จึงต่อ
 
 ### วิธี A: เชื่อม GitHub กับ Vercel (แนะนำ — deploy อัตโนมัติทุกครั้งที่ push)
 
-1. เปิด https://vercel.com → **Add New…** → **Project**
+1. เปิด Vercel Dashboard ของบัญชีคุณ: https://vercel.com/yehtetaungyha1006-commits-projects → **Add New…** → **Project**
 2. เลือก **Import Git Repository** → `yehtetaungyha1006-commits/BrightHouse_project`
 3. หน้า Configure Project:
    - **Framework Preset:** ควรเป็น **Container** (ตรวจพบ `Dockerfile.vercel` อัตโนมัติ)
