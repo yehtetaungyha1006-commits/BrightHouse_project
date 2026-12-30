@@ -1,5 +1,5 @@
 /* ============================================================
-   Bright Hostel - extra styles
+   The Bright House Koh Phi Phi - extra styles
    ============================================================ */
 
 /* Auth pages */
@@ -101,4 +101,57 @@
 @media print {
     .navbar, footer, .btn, .alert { display: none !important; }
     main { padding: 0 !important; }
+}
+
+/* Brand logo (Facebook page profile image) */
+.navbar-bh .bh-logo {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+    background: #000;
+    border: 2px solid rgba(251, 191, 36, 0.75);
+}
+
+.bh-brand-text {
+    line-height: 1.05;
+}
+
+.bh-brand-sub {
+    display: block;
+    font-size: 0.58rem;
+    letter-spacing: 0.16em;
+    color: #cbd5e1;
+    font-weight: 500;
+}
+
+/* Photo gallery (about page) */
+.bh-gallery img {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+    border-radius: 0.85rem;
+    box-shadow: 0 6px 16px rgba(15, 23, 42, 0.10);
+    display: block;
+}
+
+.bh-gallery figure {
+    margin: 0;
+}
+
+.bh-gallery figcaption {
+    font-size: 0.78rem;
+    color: #64748b;
+    margin-top: 0.4rem;
+}
+
+/* Contact links */
+.bh-contact-link {
+    color: #fbbf24;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.bh-contact-link:hover {
+    text-decoration: underline;
 }

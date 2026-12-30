@@ -15,7 +15,7 @@ require __DIR__ . '/header.php';
         <div class="card">
             <div class="card-body p-4 p-md-5">
                 <div class="bh-auth-icon mb-3">✨</div>
-                <h1 class="h3 fw-bold mb-1">สมัครสมาชิก Bright Hostel</h1>
+                <h1 class="h3 fw-bold mb-1">สมัครสมาชิก The Bright House Koh Phi Phi</h1>
                 <p class="text-muted small mb-4">สมัครฟรี! ใช้สำหรับจองห้องพักและจัดการการจองของคุณ</p>
 
                 <form method="post" action="register_process.php">

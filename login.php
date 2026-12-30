@@ -17,7 +17,7 @@ require __DIR__ . '/header.php';
             <div class="card-body p-4 p-md-5">
                 <div class="bh-auth-icon mb-3">🔑</div>
                 <h1 class="h3 fw-bold mb-1">เข้าสู่ระบบ</h1>
-                <p class="text-muted small mb-4">ยินดีต้อนรับกลับมาที่ Bright Hostel</p>
+                <p class="text-muted small mb-4">ยินดีต้อนรับกลับมาที่ The Bright House Koh Phi Phi</p>
 
                 <form method="post" action="login_process.php">
                     <input type="hidden" name="next" value="<?= e($next) ?>">

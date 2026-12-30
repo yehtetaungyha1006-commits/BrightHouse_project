@@ -1,10 +1,22 @@
-# 🏨 Bright Hostel — ระบบจองห้องพัก (PHP + MySQL)
+# 🏨 The Bright House Koh Phi Phi — ระบบจองห้องพัก (PHP + MySQL)
 
-เว็บแอปพลิเคชันสำหรับโรงแรม/ที่พัก **Bright Hostel** ตั้งอยู่ที่ **เกาะพีพีดอน (Phi Phi Island) จังหวัดกระบี่**
+เว็บแอปพลิเคชันสำหรับโรงแรม/ที่พัก **The Bright House Koh Phi Phi** ตั้งอยู่ที่ **เกาะพีพีดอน (Phi Phi Island) จังหวัดกระบี่**
 พัฒนาด้วย PHP (PDO) + MySQL
 โครงสร้างโค้ดและวิธีเขียนอ้างอิงจากไฟล์ตัวอย่างที่อาจารย์สอนในโฟลเดอร์ `C:\xampp\htdocs\test_php`
 เช่น `config.php`, `session1-3.php`, `forminsert.php → insertdata.php`,
 `editdata.php → editcomplete.php → deletedata.php` และ `showdata.php / searchdata.php / detail.php`
+
+## 📌 ข้อมูลธุรกิจ (อ้างอิงจาก Facebook Page)
+
+- **ชื่อ:** The Bright House Koh Phi Phi
+- **ที่อยู่:** 9/9 หมู่ที่ 7 ตำบลอ่าวนาง อำเภอเมือง จังหวัดกระบี่ 81210
+- **โทร:** 084-224-4993 / 083-217-9924
+- **Facebook:** https://www.facebook.com/profile.php?id=61553560884664
+- **เช็คอิน / เช็คเอาท์:** 14:00 น. / 11:00 น.
+- **ประเภทห้อง:** King Room, Twin Room, King Room with Balcony, Twin Room with Balcony
+- **รูปภาพ:** โลโก้ ปก และรูปห้องพัก ดึงจาก Facebook Page และเก็บไว้ใน `assets/img/` (logo.jpg, cover.jpg, entrance.jpg, room-*.jpg, gallery-*.jpg)
+
+> หมายเหตุ: เพจ Facebook ไม่ได้ระบุอีเมล จึงเว้นช่องอีเมลของโรงแรมว่างไว้และใช้ลิงก์ Facebook เป็นช่องทางติดต่อ (แก้ไขได้ที่หน้าผู้ดูแล `hostel_info_edit.php`)
 
 ---
 
@@ -22,7 +34,7 @@
 - **รายการห้องพัก** – `hotels.php` (ค้นหาได้)
 - **รายละเอียดห้องพัก** – `hotel_detail.php?id=`
 - **ผู้ดูแลระบบจัดการห้องพักได้ครบ CRUD** – `hotel_form_add.php` (เพิ่ม), `hotel_form_edit.php` (แก้ไข), `hotel_delete.php` (ลบ)
-- **แก้ไขข้อมูลโรงแรม** – `hostel_info_edit.php` (ชื่อ, คำโปรย, ที่อยู่, เบอร์โทร, รายละเอียด, สิ่งอำนวยความสะดวก)
+- **แก้ไขข้อมูลโรงแรม** – `hostel_info_edit.php` (ชื่อ, คำโปรย, ที่อยู่, เบอร์โทร, อีเมล, Facebook, รายละเอียด, สิ่งอำนวยความสะดวก)
 
 ### 3) การจองโรงแรม (Bookings)
 - **จองห้องพัก** – `booking_form_add.php` → `booking_insert.php` (คำนวณคืน/ราคาอัตโนมัติ, ตรวจห้องว่าง, กันจองชนกัน)

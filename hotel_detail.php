@@ -12,7 +12,14 @@ if (!$room) {
     redirect('hotels.php');
 }
 
-$profile = $pdo->query('SELECT * FROM hostel_profile WHERE id = 1')->fetch() ?: [];
+$profile = $pdo->query('SELECT * FROM hostel_profile WHERE id = 1')->fetch() ?: [
+    'hostel_name' => 'The Bright House Koh Phi Phi',
+    'phone' => '084-224-4993 / 083-217-9924',
+    'address' => '9/9 หมู่ที่ 7 ตำบลอ่าวนาง อำเภอเมือง จังหวัดกระบี่ 81210',
+    'check_in_time' => '14:00 น.',
+    'check_out_time' => '11:00 น.',
+    'facebook_url' => 'https://www.facebook.com/profile.php?id=61553560884664',
+];
 $pageTitle = $room['name'];
 require __DIR__ . '/header.php';
 ?>
@@ -35,7 +42,7 @@ require __DIR__ . '/header.php';
             <div class="bh-detail-image mb-3">
                 <span class="small text-uppercase opacity-75"><?= e($room['room_type']) ?></span>
                 <span class="fs-3"><?= e($room['room_code']) ?></span>
-                <span class="small opacity-75 mt-1"><?= e($profile['hostel_name'] ?? 'Bright Hostel') ?></span>
+                <span class="small opacity-75 mt-1"><?= e($profile['hostel_name'] ?? 'The Bright House Koh Phi Phi') ?></span>
             </div>
         <?php endif; ?>
 
@@ -105,6 +112,9 @@ require __DIR__ . '/header.php';
                 <div class="small text-muted mt-3">
                     <strong>ติดต่อ:</strong> <?= e($profile['phone'] ?? '') ?>
                     <br><?= e($profile['address'] ?? '') ?>
+                    <?php if (!empty($profile['facebook_url'])): ?>
+                        <br><a href="<?= e($profile['facebook_url']) ?>" target="_blank" rel="noopener" class="text-warning-emphasis">Facebook: The Bright House Koh Phi Phi</a>
+                    <?php endif; ?>
                 </div>
             </div>
         </div>

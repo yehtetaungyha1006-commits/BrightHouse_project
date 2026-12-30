@@ -27,17 +27,17 @@ require __DIR__ . '/header.php';
             <div class="col-md-8">
                 <label class="form-label" for="name">ชื่อห้องพัก *</label>
                 <input type="text" class="form-control" id="name" name="name" maxlength="150"
-                       placeholder="เช่น Bright Queen Deluxe" required>
+                       placeholder="เช่น King Room" required>
             </div>
             <div class="col-md-4">
                 <label class="form-label" for="room_type">ประเภทห้อง *</label>
                 <input type="text" class="form-control" id="room_type" name="room_type" maxlength="80"
                        list="roomTypes" placeholder="เช่น Private Room" required>
                 <datalist id="roomTypes">
-                    <option value="Dormitory"></option>
-                    <option value="Private Room"></option>
-                    <option value="Family Room"></option>
-                    <option value="Suite"></option>
+                    <option value="King Room"></option>
+                    <option value="Twin Room"></option>
+                    <option value="King Room with Balcony"></option>
+                    <option value="Twin Room with Balcony"></option>
                 </datalist>
             </div>
             <div class="col-md-4">

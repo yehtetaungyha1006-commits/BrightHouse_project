@@ -4,16 +4,17 @@ require __DIR__ . '/config.php';
 
 $pageTitle = 'หน้าแรก';
 
-// ดึงข้อมูลทั่วไปของโรงแรม Bright Hostel
+// ดึงข้อมูลทั่วไปของโรงแรม The Bright House Koh Phi Phi
 $stmtProfile = $pdo->query('SELECT * FROM hostel_profile WHERE id = 1');
 $profile = $stmtProfile->fetch() ?: [
-    'hostel_name' => 'Bright Hostel',
-    'tagline' => 'ที่พักสไตล์อบอุ่น สว่าง สะอาด',
-    'address' => '',
-    'phone' => '',
+    'hostel_name' => 'The Bright House Koh Phi Phi',
+    'tagline' => 'เป็นที่พักตั้งอยู่ในเกาะพีพีดอน ห่างจากท่าเรือต้นไทร 800 เมตร และห่างจากชายหาด 10 นาที',
+    'address' => '9/9 หมู่ที่ 7 ตำบลอ่าวนาง อำเภอเมือง จังหวัดกระบี่ 81210',
+    'phone' => '084-224-4993 / 083-217-9924',
     'email' => '',
+    'facebook_url' => 'https://www.facebook.com/profile.php?id=61553560884664',
     'check_in_time' => '14:00 น.',
-    'check_out_time' => '12:00 น.',
+    'check_out_time' => '11:00 น.',
     'description' => '',
     'facilities' => '',
 ];
@@ -42,7 +43,7 @@ require __DIR__ . '/header.php';
     <div class="row align-items-center g-4">
         <div class="col-lg-8">
             <span class="badge bg-light text-dark mb-2 px-3 py-2">ยินดีต้อนรับสู่ <?= e($profile['hostel_name']) ?></span>
-            <h1 class="display-5 fw-bold mb-2"><?= e($profile['hostel_name']) ?></h1>
+            <h1 class="display-6 fw-bold mb-2"><?= e($profile['hostel_name']) ?></h1>
             <p class="lead mb-4 opacity-90"><?= e($profile['tagline']) ?></p>
             <div class="d-flex flex-wrap gap-2">
                 <a href="booking_form_add.php" class="btn btn-light btn-lg fw-semibold text-dark">จองห้องพักทันที</a>
@@ -56,7 +57,14 @@ require __DIR__ . '/header.php';
             <div class="bg-white text-dark rounded-4 p-3 shadow-sm small">
                 <h6 class="fw-bold text-warning-emphasis mb-2">ข้อมูลติดต่อด่วน</h6>
                 <p class="mb-1"><strong>โทร:</strong> <?= e($profile['phone']) ?></p>
-                <p class="mb-1"><strong>อีเมล:</strong> <?= e($profile['email']) ?></p>
+                <?php if (!empty($profile['email'])): ?>
+                    <p class="mb-1"><strong>อีเมล:</strong> <?= e($profile['email']) ?></p>
+                <?php endif; ?>
+                <?php if (!empty($profile['facebook_url'])): ?>
+                    <p class="mb-1"><strong>Facebook:</strong>
+                        <a href="<?= e($profile['facebook_url']) ?>" target="_blank" rel="noopener" class="bh-contact-link text-warning-emphasis">The Bright House Koh Phi Phi</a>
+                    </p>
+                <?php endif; ?>
                 <p class="mb-1"><strong>เช็คอิน:</strong> <?= e($profile['check_in_time']) ?> | <strong>เช็คเอาท์:</strong> <?= e($profile['check_out_time']) ?></p>
                 <p class="mb-0 text-muted"><?= e($profile['address']) ?></p>
             </div>
@@ -114,9 +122,42 @@ require __DIR__ . '/header.php';
     </div>
 </section>
 
+<section class="mb-4">
+    <div class="d-flex flex-wrap justify-content-between align-items-center mb-3">
+        <h4 class="fw-bold mb-0">ภาพบรรยากาศ The Bright House Koh Phi Phi</h4>
+        <a href="about.php" class="btn btn-sm btn-outline-secondary">เกี่ยวกับโรงแรม →</a>
+    </div>
+    <div class="row g-3 bh-gallery">
+        <div class="col-6 col-md-3">
+            <figure>
+                <img src="assets/img/entrance.jpg" alt="ด้านหน้า The Bright House Koh Phi Phi" loading="lazy">
+                <figcaption>ด้านหน้าโรงแรม</figcaption>
+            </figure>
+        </div>
+        <div class="col-6 col-md-3">
+            <figure>
+                <img src="assets/img/gallery-bed.jpg" alt="ห้องพักสไตล์มินิมอล" loading="lazy">
+                <figcaption>ห้องพักสไตล์มินิมอล</figcaption>
+            </figure>
+        </div>
+        <div class="col-6 col-md-3">
+            <figure>
+                <img src="assets/img/gallery-nightstand.jpg" alt="รายละเอียดภายในห้องพัก" loading="lazy">
+                <figcaption>รายละเอียดภายในห้องพัก</figcaption>
+            </figure>
+        </div>
+        <div class="col-6 col-md-3">
+            <figure>
+                <img src="assets/img/room-king-balcony.jpg" alt="ห้องพักพร้อมระเบียง" loading="lazy">
+                <figcaption>ห้องพักพร้อมระเบียง</figcaption>
+            </figure>
+        </div>
+    </div>
+</section>
+
 <section>
     <div class="d-flex flex-wrap justify-content-between align-items-center mb-3">
-        <h4 class="fw-bold mb-0">ห้องพักแนะนำของ Bright Hostel</h4>
+        <h4 class="fw-bold mb-0">ห้องพักของ <?= e($profile['hostel_name']) ?></h4>
         <a href="hotels.php" class="btn btn-sm btn-outline-secondary">ดูทั้งหมด / จัดการห้องพัก</a>
     </div>
     <div class="row g-3">

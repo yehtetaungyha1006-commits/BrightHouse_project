@@ -1,6 +1,6 @@
-# 🚀 Deploy Bright Hostel ขึ้น GitHub + Vercel (PHP + MySQL)
+# 🚀 Deploy The Bright House Koh Phi Phi ขึ้น GitHub + Vercel (PHP + MySQL)
 
-คู่มือนี้พา deploy โปรเจกต์ Bright Hostel ขึ้น **GitHub** และ **Vercel** แบบ Container Runtime (FrankenPHP + Caddy + PHP 8.4)
+คู่มือนี้พา deploy โปรเจกต์ The Bright House Koh Phi Phi ขึ้น **GitHub** และ **Vercel** แบบ Container Runtime (FrankenPHP + Caddy + PHP 8.4)
 พร้อมฐานข้อมูล MySQL ภายนอก (เช่น TiDB Cloud Serverless) เพราะ Vercel ไม่สามารถต่อ MySQL ที่รันบน XAMPP (`127.0.0.1`) ได้
 
 > **Repo:** https://github.com/yehtetaungyha1006-commits/BrightHouse_project
@@ -53,7 +53,7 @@ cd C:\xampp\htdocs\brightHostel_project
 
 git init -b main
 git add .
-git commit -m "Initial commit: Bright Hostel web application (PHP + MySQL)"
+git commit -m "Initial commit: The Bright House Koh Phi Phi web application (PHP + MySQL)"
 git remote add origin https://github.com/yehtetaungyha1006-commits/BrightHouse_project.git
 git push -u origin main
 ```
@@ -216,7 +216,7 @@ Vercel เชื่อม GitHub โดยตรงอยู่แล้ว จ�
 
 เปิด URL ที่ Vercel ให้มา แล้วตรวจ:
 
-- [ ] `GET /` → หน้าแรก Bright Hostel ขึ้น ไม่มี error
+- [ ] `GET /` → หน้าแรก The Bright House Koh Phi Phi ขึ้น ไม่มี error
 - [ ] `GET /hotels.php` → เห็นรายการห้องพัก 6 รายการ
 - [ ] `GET /about.php` → เห็นข้อมูลโรงแรมและที่อยู่เกาะพีพี
 - [ ] `POST /login_process.php` ด้วย `admin / admin123` → login สำเร็จ
@@ -249,7 +249,7 @@ docker run --rm -p 8080:80 `
 
 เปิด http://localhost:8080
 
-也可以在本地用 PHP dev server ทดสอบโค้ดตามเดิม:
+นอกจากนี้ยังสามารถทดสอบบนเครื่องด้วย PHP dev server ตามเดิม:
 
 ```powershell
 cd C:\xampp\htdocs\brightHostel_project

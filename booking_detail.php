@@ -33,7 +33,7 @@ $statusLabels = [
     'cancelled' => 'ยกเลิก',
 ];
 $editable = in_array($booking['status'], ['pending', 'confirmed'], true) || is_admin();
-$profile = $pdo->query('SELECT phone FROM hostel_profile WHERE id = 1')->fetch() ?: ['phone' => '075-601-234'];
+$profile = $pdo->query('SELECT phone FROM hostel_profile WHERE id = 1')->fetch() ?: ['phone' => '084-224-4993 / 083-217-9924'];
 
 $pageTitle = 'รายละเอียดการจอง';
 require __DIR__ . '/header.php';

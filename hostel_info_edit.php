@@ -11,6 +11,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $address    = trim((string)($_POST['address'] ?? ''));
     $phone      = trim((string)($_POST['phone'] ?? ''));
     $email      = trim((string)($_POST['email'] ?? ''));
+    $facebook   = trim((string)($_POST['facebook_url'] ?? ''));
     $checkIn    = trim((string)($_POST['check_in_time'] ?? ''));
     $checkOut   = trim((string)($_POST['check_out_time'] ?? ''));
     $desc       = trim((string)($_POST['description'] ?? ''));
@@ -22,15 +23,18 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if ($email !== '' && !filter_var($email, FILTER_VALIDATE_EMAIL)) {
         $errors[] = 'รูปแบบอีเมลไม่ถูกต้อง';
     }
+    if ($facebook !== '' && !filter_var($facebook, FILTER_VALIDATE_URL)) {
+        $errors[] = 'รูปแบบลิงก์ Facebook ไม่ถูกต้อง';
+    }
 
     if (!$errors) {
         try {
             $stmt = $pdo->prepare(
                 'UPDATE hostel_profile
                  SET hostel_name = :hostel_name, tagline = :tagline, address = :address,
-                     phone = :phone, email = :email, check_in_time = :check_in_time,
-                     check_out_time = :check_out_time, description = :description,
-                     facilities = :facilities
+                     phone = :phone, email = :email, facebook_url = :facebook_url,
+                     check_in_time = :check_in_time, check_out_time = :check_out_time,
+                     description = :description, facilities = :facilities
                  WHERE id = 1'
             );
             $stmt->execute([
@@ -39,6 +43,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 'address' => $address,
                 'phone' => $phone,
                 'email' => $email,
+                'facebook_url' => $facebook,
                 'check_in_time' => $checkIn,
                 'check_out_time' => $checkOut,
                 'description' => $desc,
@@ -54,13 +59,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 
 $profile = $pdo->query('SELECT * FROM hostel_profile WHERE id = 1')->fetch() ?: [
-    'hostel_name' => 'Bright Hostel',
+    'hostel_name' => 'The Bright House Koh Phi Phi',
     'tagline' => '',
     'address' => '',
     'phone' => '',
     'email' => '',
+    'facebook_url' => '',
     'check_in_time' => '14:00 น.',
-    'check_out_time' => '12:00 น.',
+    'check_out_time' => '11:00 น.',
     'description' => '',
     'facilities' => '',
 ];
@@ -107,6 +113,12 @@ require __DIR__ . '/header.php';
                 <label class="form-label" for="email">อีเมล</label>
                 <input type="email" class="form-control" id="email" name="email" maxlength="150"
                        value="<?= e($profile['email']) ?>">
+            </div>
+            <div class="col-12">
+                <label class="form-label" for="facebook_url">ลิงก์ Facebook Page</label>
+                <input type="url" class="form-control" id="facebook_url" name="facebook_url" maxlength="255"
+                       value="<?= e($profile['facebook_url'] ?? '') ?>"
+                       placeholder="https://www.facebook.com/profile.php?id=...">
             </div>
             <div class="col-md-6">
                 <label class="form-label" for="check_in_time">เวลาเช็คอิน</label>

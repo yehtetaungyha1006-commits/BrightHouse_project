@@ -1,4 +1,4 @@
--- ฐานข้อมูลสำหรับเว็บแอปพลิเคชัน Bright Hostel
+-- ฐานข้อมูลสำหรับเว็บแอปพลิเคชัน The Bright House Koh Phi Phi
 -- นำเข้าไฟล์นี้ผ่าน phpMyAdmin (Import -> เลือกไฟล์ bright_hostel.sql -> Go)
 
 CREATE DATABASE IF NOT EXISTS `bright_hostel`
@@ -23,6 +23,7 @@ CREATE TABLE `hostel_profile` (
   `address` TEXT,
   `phone` VARCHAR(50) DEFAULT NULL,
   `email` VARCHAR(150) DEFAULT NULL,
+  `facebook_url` VARCHAR(255) DEFAULT NULL,
   `check_in_time` VARCHAR(20) DEFAULT '14:00',
   `check_out_time` VARCHAR(20) DEFAULT '12:00',
   `description` TEXT,
@@ -30,17 +31,18 @@ CREATE TABLE `hostel_profile` (
   `updated_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
-INSERT INTO `hostel_profile` (`id`, `hostel_name`, `tagline`, `address`, `phone`, `email`, `check_in_time`, `check_out_time`, `description`, `facilities`) VALUES
+INSERT INTO `hostel_profile` (`id`, `hostel_name`, `tagline`, `address`, `phone`, `email`, `facebook_url`, `check_in_time`, `check_out_time`, `description`, `facilities`) VALUES
 (1,
- 'Bright Hostel',
- 'ที่พักสไตล์อบอุ่น สว่าง สะอาด ริมทะเลเกาะพีพีสำหรับนักเดินทางทุกคน',
- 'หาดต้นไทร เกาะพีพีดอน หมู่ที่ 7 ตำบลอ่าวนาง อำเภอเมือง จังหวัดกระบี่ 81000',
- '075-601-234',
- 'contact@brighthostel.com',
+ 'The Bright House Koh Phi Phi',
+ 'เป็นที่พักตั้งอยู่ในเกาะพีพีดอน ห่างจากท่าเรือต้นไทร 800 เมตร และห่างจากชายหาด 10 นาที',
+ '9/9 หมู่ที่ 7 ตำบลอ่าวนาง อำเภอเมือง จังหวัดกระบี่ 81210',
+ '084-224-4993 / 083-217-9924',
+ '',
+ 'https://www.facebook.com/profile.php?id=61553560884664',
  '14:00 น.',
- '12:00 น.',
- 'Bright Hostel ให้บริการทั้งห้องพักรวม (Dormitory) สำหรับนักเดินทางเดี่ยว และห้องพักส่วนตัวสำหรับคู่รักหรือครอบครัว บรรยากาศเป็นกันเอง ตั้งอยู่บนเกาะพีพีดอน ใกล้หาดต้นไทรและท่าเรือ เดินทางสะดวกด้วยเรือจากท่าเรือคลองจิหลาด จังหวัดกระบี่ หรือท่าเรือรัษฎา จังหวัดภูเก็ต พร้อมพื้นที่ส่วนกลางและมุมกาแฟเปิดให้บริการตลอดวัน',
- 'Free Wi-Fi ความเร็วสูง, อาหารเช้าฟรี, พื้นที่ Co-working Space, ตู้ล็อกเกอร์ส่วนตัว, เครื่องซักผ้าหยอดเหรียญ, แผนกต้อนรับ 24 ชั่วโมง, ระบบคีย์การ์ด, มุมกาแฟและชาฟรี'
+ '11:00 น.',
+ 'เป็นที่พักตั้งอยู่ในเกาะพีพีดอน ห่างจากท่าเรือต้นไทร 800 เมตร และห่างจากชายหาด 10 นาที ห้องพักสะอาดสไตล์มินิมอล พร้อมเครื่องปรับอากาศ เครื่องทำน้ำอุ่น ของใช้ในห้องน้ำ ตู้เย็น และ Wi-Fi ฟรี มีบริการทำความสะอาดรายวัน ระบบรักษาความปลอดภัย 24 ชั่วโมง บริการรับส่งลูกค้า ห้องปลอดบุหรี่ พร้อมระเบียงและโซนสูบบุหรี่แยก ห้องพักห่างจากทะเล 200 เมตร นอกจากนี้ยังมีบริการเรือเที่ยวรอบเกาะและดำน้ำดูปะการัง (One day trip / Half day trip) จองห้องพักหรือเรือเที่ยวเกาะได้ทางเพจ Facebook The Bright House Koh Phi Phi และ Booking.com',
+ 'เครื่องปรับอากาศ, เครื่องทำน้ำอุ่น, ของใช้ในห้องน้ำ, ตู้เย็น, Wi-Fi ฟรี, บริการทำความสะอาดรายวัน, ระบบรักษาความปลอดภัย 24 ชม., บริการรับส่งลูกค้า, ห้องปลอดบุหรี่, ระเบียงและโซนสูบบุหรี่แยก, บริการเรือเที่ยวเกาะและดำน้ำดูปะการัง'
 );
 
 -- --------------------------------------------------------
@@ -61,12 +63,10 @@ CREATE TABLE `hotel_info` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 INSERT INTO `hotel_info` (`room_code`, `name`, `room_type`, `price_per_night`, `capacity`, `available_rooms`, `amenities`, `description`, `image_url`) VALUES
-('BH-D01', 'Bright Mixed Dorm (4 Beds)', 'Dormitory', 450.00, 1, 8, 'เตียงสองชั้นพร้อมม่านบังตา, ปลั๊กไฟและโคมไฟส่วนตัว, ล็อกเกอร์, Wi-Fi ฟรี, เครื่องปรับอากาศ', 'เตียงพักรวมชาย-หญิงขนาด 4 เตียง สะอาด โปร่งสบาย เหมาะสำหรับนักเดินทางที่ต้องการประหยัดงบและพบปะเพื่อนใหม่', ''),
-('BH-D02', 'Bright Female Dorm (6 Beds)', 'Dormitory', 420.00, 1, 6, 'เฉพาะผู้เข้าพักหญิง, ม่านส่วนตัว, กระจกแต่งหน้า, ไดร์เป่าผม, ล็อกเกอร์คีย์การ์ด, Wi-Fi ฟรี', 'ห้องพักรวมสำหรับผู้หญิงโดยเฉพาะ เพิ่มความเป็นส่วนตัวและความปลอดภัยด้วยระบบล็อกประตูคีย์การ์ด', ''),
-('BH-P01', 'Cozy Twin Private Room', 'Private Room', 1290.00, 2, 4, 'เตียงเดี่ยว 2 เตียง, ห้องน้ำในตัว, Smart TV, ตู้เย็น, กาต้มน้ำ, Wi-Fi ฟรี', 'ห้องพักส่วนตัว 2 เตียงเดี่ยว ตกแต่งโทนสว่างอบอุ่น เหมาะสำหรับเพื่อนสนิทหรือนักเดินทางคู่', ''),
-('BH-P02', 'Bright Queen Deluxe', 'Private Room', 1590.00, 2, 5, 'เตียง Queen Size, ห้องน้ำในตัว, โต๊ะทำงาน, ระเบียงวิวทะเล, เครื่องทำน้ำอุ่น, อาหารเช้าฟรี', 'ห้องพักส่วนตัวระดับดีลักซ์พร้อมระเบียงรับแสงธรรมชาติ เตียงนุ่มสบาย เหมาะสำหรับการพักผ่อนอย่างแท้จริง', ''),
-('BH-F01', 'Family Quad Room', 'Family Room', 2490.00, 4, 3, 'เตียง Queen 2 เตียง, ห้องน้ำในตัวกว้างขวาง, TV 50 นิ้ว, ตู้เย็นใหญ่, อาหารเช้าสำหรับ 4 ท่าน', 'ห้องพักสำหรับครอบครัวหรือกลุ่มเพื่อน รองรับสูงสุด 4 ท่าน พื้นที่ใช้สอยกว้างขวางไม่อึดอัด', ''),
-('BH-S01', 'Bright Sky Suite', 'Suite', 3290.00, 3, 2, 'เตียง King Size + โซฟาเบด, อ่างอาบน้ำ, มุมนั่งเล่น, วิวพาโนรามา, เครื่องชงกาแฟ, อาหารเช้าฟรี', 'ห้องสวีทชั้นบนสุดพร้อมวิวทะเลแบบพาโนรามา ตกแต่งสไตล์มินิมอลอบอุ่น พร้อมสิ่งอำนวยความสะดวกครบครัน', '');
+('TBH-K01', 'King Room', 'King Room', 990.00, 2, 3, 'เครื่องปรับอากาศ, เครื่องทำน้ำอุ่น, ของใช้ในห้องน้ำ, ตู้เย็น, Wi-Fi ฟรี, เตียง King Size', 'ห้องพักสะอาดสไตล์มินิมอล เตียง King Size พร้อมเครื่องปรับอากาศ น้ำอุ่น และ Wi-Fi ฟรี', 'assets/img/room-king.jpg'),
+('TBH-T01', 'Twin Room', 'Twin Room', 890.00, 2, 3, 'เครื่องปรับอากาศ, เครื่องทำน้ำอุ่น, ของใช้ในห้องน้ำ, ตู้เย็น, Wi-Fi ฟรี, เตียงเดี่ยว 2 เตียง', 'ห้องพักเตียงเดี่ยว 2 เตียง สไตล์มินิมอล สะอาด พร้อมเครื่องปรับอากาศ น้ำอุ่น และ Wi-Fi ฟรี', 'assets/img/room-twin.jpg'),
+('TBH-K02', 'King Room with Balcony', 'King Room with Balcony', 1290.00, 2, 2, 'เครื่องปรับอากาศ, เครื่องทำน้ำอุ่น, ของใช้ในห้องน้ำ, ตู้เย็น, Wi-Fi ฟรี, เตียง King Size, ระเบียงส่วนตัว', 'ห้องพักเตียง King Size พร้อมระเบียงส่วนตัว บรรยากาศโปร่งสบาย', 'assets/img/room-king-balcony.jpg'),
+('TBH-T02', 'Twin Room with Balcony', 'Twin Room with Balcony', 1190.00, 2, 2, 'เครื่องปรับอากาศ, เครื่องทำน้ำอุ่น, ของใช้ในห้องน้ำ, ตู้เย็น, Wi-Fi ฟรี, เตียงเดี่ยว 2 เตียง, ระเบียงส่วนตัว', 'ห้องพักเตียงเดี่ยว 2 เตียง พร้อมระเบียงส่วนตัว', 'assets/img/room-twin-balcony.jpg');
 
 -- --------------------------------------------------------
 -- 3. ตารางสมาชิก (members)
@@ -88,7 +88,7 @@ CREATE TABLE `members` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 INSERT INTO `members` (`username`, `full_name`, `email`, `phone`, `password_hash`, `role`, `address`) VALUES
-('admin', 'ผู้ดูแลระบบ Bright Hostel', 'admin@brighthostel.com', '075-601-234', '$2y$10$gMiqLAcIkoc0MxsNJraD4uRJojsLeMrVsM9ndXMLRAv2uCtJmP/Q6', 'admin', 'หาดต้นไทร เกาะพีพีดอน จังหวัดกระบี่'),
+('admin', 'ผู้ดูแลระบบ The Bright House Koh Phi Phi', 'admin@thebrighthouse.local', '084-224-4993', '$2y$10$gMiqLAcIkoc0MxsNJraD4uRJojsLeMrVsM9ndXMLRAv2uCtJmP/Q6', 'admin', '9/9 หมู่ที่ 7 ตำบลอ่าวนาง อำเภอเมือง จังหวัดกระบี่ 81210'),
 ('somchai', 'สมชาย ใจดี', 'somchai@example.com', '081-234-5678', '$2y$10$hg5NRMtaA9CtqsT6NKyIN.CjYna66aEzRc0tU99Ey/VlpiFHfWiVy', 'member', '45 ถนนเพชรเกษม บางแค กรุงเทพฯ'),
 ('suda', 'สุดา รักเดินทาง', 'suda@example.com', '089-876-5432', '$2y$10$hg5NRMtaA9CtqsT6NKyIN.CjYna66aEzRc0tU99Ey/VlpiFHfWiVy', 'member', '99 หมู่ 4 อ.เมือง เชียงใหม่');
 
@@ -114,9 +114,9 @@ CREATE TABLE `bookings` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 INSERT INTO `bookings` (`booking_code`, `member_id`, `room_id`, `check_in`, `check_out`, `guests`, `rooms_booked`, `nights`, `total_price`, `status`, `note`) VALUES
-('BH-202612-001', 2, 4, '2026-12-31', '2027-01-02', 2, 1, 2, 3180.00, 'confirmed', 'ขอห้องชั้นสูงและเช็คอินช่วงบ่าย'),
-('BH-202612-002', 3, 2, '2027-01-05', '2027-01-08', 1, 1, 3, 1260.00, 'pending', 'ต้องการเตียงล่างใกล้ปลั๊กไฟ'),
-('BH-202612-003', 2, 5, '2027-01-10', '2027-01-11', 4, 1, 1, 2490.00, 'confirmed', 'มากับครอบครัว 4 คน');
+('BH-202612-001', 2, 4, '2026-12-31', '2027-01-02', 2, 1, 2, 2380.00, 'confirmed', 'ขอห้องชั้นสูงและเช็คอินช่วงบ่าย'),
+('BH-202612-002', 3, 2, '2027-01-05', '2027-01-08', 1, 1, 3, 2670.00, 'pending', 'ขอห้องเงียบและเช็คอินช่วงบ่าย'),
+('BH-202612-003', 2, 3, '2027-01-10', '2027-01-11', 2, 1, 1, 1290.00, 'confirmed', 'เข้าพักคู่ 2 ท่าน');
 
 -- --------------------------------------------------------
 -- 5. ตารางเก็บ session (ใช้เมื่อ deploy บน Vercel / หลาย instance)

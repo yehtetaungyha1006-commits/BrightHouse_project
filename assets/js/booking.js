@@ -1,4 +1,4 @@
-/* Bright Hostel - คำนวณราคาและจำนวนคืนในฟอร์มจองแบบทันที (ฝั่ง client) */
+/* The Bright House Koh Phi Phi - คำนวณราคาและจำนวนคืนในฟอร์มจองแบบทันที (ฝั่ง client) */
 (function () {
     'use strict';
 
