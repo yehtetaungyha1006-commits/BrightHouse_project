@@ -4,7 +4,6 @@
 .env.*
 database.sql
 README.md
-DEPLOYMENT.md
 node_modules
 vendor
 *.log

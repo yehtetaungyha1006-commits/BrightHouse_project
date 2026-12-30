@@ -53,8 +53,8 @@
 - `database.sql` — มีตาราง `sessions` สำหรับเก็บ session ข้าม instance
 
 > Vercel ต่อ MySQL local (`127.0.0.1`) ไม่ได้ ต้องใช้ MySQL ภายนอก เช่น **TiDB Cloud Serverless (ฟรี, TLS)** หรือ Aiven
-> อ่านขั้นตอนละเอียดทั้งหมดใน **[DEPLOYMENT.md](DEPLOYMENT.md)** (GitHub → TiDB Cloud → Vercel → Troubleshooting)
 
+**Live Demo:** https://bright-house-project.vercel.app
 **Repo GitHub:** https://github.com/yehtetaungyha1006-commits/BrightHouse_project
 **Vercel Dashboard:** https://vercel.com/yehtetaungyha1006-commits-projects
 
